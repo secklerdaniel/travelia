@@ -15,6 +15,7 @@ import { useEffect, useRef } from "react";
  * - TravelIA: e o proprio site.
  * - Mantis: a matriz do LEIA-ME nao permite - e B2B pago, e quem esta
  *   decidindo assinatura nao deve ser puxado para app de consumo.
+ * - ComparaEVs: retirado a pedido do Daniel em 07/12/2026.
  */
 
 const ORIGEM = "travelia";
@@ -40,14 +41,6 @@ const FAIXAS: Faixa[] = [
     nome: "Mochila de Emergência",
     frase: "seu kit tem item vencido — o app avisa 30 dias antes",
     acao: "Conferir validade",
-  },
-  {
-    destino: "comparaevs",
-    href: "https://www.comparaevs.com.br/",
-    icone: "⚡",
-    nome: "ComparaEVs",
-    frase: "quanto custa rodar 100 km de elétrico, pelo dado do INMETRO",
-    acao: "Comparar modelos",
   },
   {
     // O arquivo da casa traz `gramaldo`, mas em `faixa_apps` o slug cadastrado
@@ -180,25 +173,18 @@ export default function FaixaCarrossel() {
   }, []);
 
   /**
-   * Clique no Supabase, com a chave PUBLICA.
+   * Clique gravado pelo proprio backend (`/api/faixa/clique`).
    *
-   * Sem `NEXT_PUBLIC_SUPABASE_ANON_KEY` o carrossel roda igual e so nao conta -
-   * medicao nunca pode atrapalhar a navegacao. A service_role NAO serve aqui:
-   * ela ignora RLS e nao pode ir para o navegador.
+   * Antes isto batia no PostgREST do Supabase com a chave publica. Com as
+   * tabelas no Neon nao existe endereco publico, e a rota resolve melhor: a
+   * origem passa a ser decidida no servidor e nenhuma credencial vai para o
+   * navegador.
    */
   function registrarClique(destino: string) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url || !anon) return;
-
-    fetch(`${url}/rest/v1/rpc/registrar_clique_faixa`, {
+    fetch("/api/faixa/clique", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: anon,
-        Authorization: `Bearer ${anon}`,
-      },
-      body: JSON.stringify({ p_origem: ORIGEM, p_destino: destino }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ destino }),
       keepalive: true,
     }).catch(() => {
       /* medicao nunca atrapalha a navegacao */

@@ -1,4 +1,3 @@
-import AnuncioVieira from "./AnuncioVieira";
 import FaixaCarrossel from "./FaixaCarrossel";
 
 const PORTFOLIO = "https://www.jardimseckler.digital/";
@@ -36,16 +35,6 @@ export default function Footer({
       {/* Largura total no desktop: o rodape saiu do container estreito da
           pagina. No celular volta a margem e o canto arredondado, que e como
           ele foi aprovado. */}
-      {/* Anuncio de cliente (Vieira & Associados). Fica dentro da mesma trava
-          do tema escuro: so nas telas do visitante, nunca no painel. Vem antes
-          do carrossel porque tem formulario proprio — os dois competindo pelo
-          mesmo espaco o carrossel perde de qualquer jeito. */}
-      {tema === "escuro" && (
-        <div className="mx-4 mb-8">
-          <AnuncioVieira />
-        </div>
-      )}
-
       {tema === "escuro" && (
         <div className="mx-4 mb-8 overflow-hidden rounded-2xl sm:mx-0 sm:rounded-none">
           <FaixaCarrossel />
